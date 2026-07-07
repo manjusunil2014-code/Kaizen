@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kaizen Demo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Poppins,sans-serif;
+}
+
+body{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+overflow:hidden;
+background:linear-gradient(-45deg,#0f172a,#111827,#1e3a8a,#312e81);
+background-size:400% 400%;
+animation:bg 12s ease infinite;
+color:white;
+}
+
+@keyframes bg{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+.card{
+width:360px;
+padding:30px;
+border-radius:20px;
+background:rgba(255,255,255,.08);
+backdrop-filter:blur(18px);
+text-align:center;
+box-shadow:0 0 30px rgba(0,255,255,.3);
+}
+
+h1{
+font-size:34px;
+margin-bottom:10px;
+color:#00e5ff;
+text-shadow:0 0 15px cyan;
+}
+
+p{
+opacity:.8;
+margin-bottom:20px;
+}
+
+button{
+padding:15px 35px;
+border:none;
+border-radius:50px;
+font-size:18px;
+cursor:pointer;
+background:#00e5ff;
+color:#111;
+font-weight:bold;
+transition:.3s;
+}
+
+button:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px cyan;
+}
+
+#reward{
+margin-top:25px;
+font-size:20px;
+min-height:70px;
+}
+
+.footer{
+margin-top:25px;
+font-size:13px;
+opacity:.7;
+}
+
+.star{
+position:absolute;
+width:3px;
+height:3px;
+background:white;
+border-radius:50%;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+from{
+transform:translateY(-10px);
+opacity:1;
+}
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+<h1>KAIZEN</h1>
+
+<p>🎮 Open a Mystery Gaming Crate!</p>
+
+<button onclick="openCrate()">OPEN</button>
+
+<div id="reward"></div>
+
+<div class="footer">
+Made for fun • Kaizen Demo
+</div>
+</div>
+
+<script>
+
+const rewards=[
+"🏆 Legendary Victory!",
+"💎 999 Diamonds... in your dreams 😂",
+"🍀 Luck +100",
+"👑 Invisible Crown",
+"🥔 Golden Potato",
+"🔥 Epic Gamer",
+"⚡ Speed Boost",
+"🎁 Secret Loot",
+"🐉 Dragon Egg",
+"⭐ Rare Skin (Imaginary)",
+"😂 Better luck next time!",
+"🚀 Cosmic Energy",
+"🎯 Perfect Aim",
+"🎉 Confetti Bonus",
+"🪙 1000 Funny Coins",
+"🧊 Ice Power",
+"🌋 Lava Shield",
+"👻 Ghost Mode",
+"🐼 Panda Pet",
+"🌈 Rainbow Aura"
+];
+
+function openCrate(){
+
+document.getElementById("reward").innerHTML="⏳ Opening...";
+
+setTimeout(()=>{
+
+let item=rewards[Math.floor(Math.random()*rewards.length)];
+
+document.getElementById("reward").innerHTML=item;
+
+confetti();
+
+},1800);
+
+}
+
+function confetti(){
+
+for(let i=0;i<120;i++){
+
+let c=document.createElement("div");
+
+c.className="star";
+
+c.style.left=Math.random()*100+"vw";
+
+c.style.animationDuration=(Math.random()*3+2)+"s";
+
+c.style.width=(Math.random()*5+2)+"px";
+
+c.style.height=c.style.width;
+
+document.body.appendChild(c);
+
+setTimeout(()=>c.remove(),5000);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>
